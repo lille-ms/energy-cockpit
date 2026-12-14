@@ -319,13 +319,39 @@ async function weather(lat,lon,target){
     }
 }
 
-async function loadEURUSD(){
+async function loadEURUSD() {
+    const target = document.getElementById("eurusd-price");
+    if (!target) return;
 
-    document.getElementById(
-        "eurusd-price"
-    ).innerHTML =
-    "Live-Link";
+    try {
+        const response = await fetch("https://api.frankfurter.app/latest?from=EUR&to=USD");
+        if (!response.ok) {
+            throw new Error("Netzwerkfehler beim Abrufen des Kurses");
+        }
 
+        const data = await response.json();
+        const rate = data.rates?.USD;
+
+        if (typeof rate !== "number") {
+            throw new Error("Ungültiges Kursformat");
+        }
+
+        const formattedRate = rate.toLocaleString("de-DE", {
+            minimumFractionDigits: 4,
+            maximumFractionDigits: 4
+        });
+
+        target.innerHTML = `${formattedRate} USD`;
+    } catch (error) {
+        console.error("EUR/USD Fehler:", error);
+        target.innerHTML = "Kurs nicht verfügbar";
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadEURUSD();
+    // Optional: alle 15 Minuten aktualisieren
+    setInterval(loadEURUSD, 15 * 60 * 1000);
 }
 
 async function loadWeather(){
