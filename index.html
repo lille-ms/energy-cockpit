@@ -1,1 +1,121 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nord Energy Sales Cockpit</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js"></script><style>body{font-family:Segoe UI;background:#111827;color:#fff;margin:0}header{padding:15px;background:#0f172a}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;padding:15px}.card{background:#1e293b;padding:12px;border-radius:10px}#map{height:450px;margin:15px}.section{padding:15px}a{color:#60a5fa}</style></head><body><header><h1>Nord Energy Sales Cockpit</h1></header><div class="grid"><div class="card"><h3>Brent</h3><div id="brent">lädt...</div></div><div class="card"><h3>WTI</h3><div id="wti">lädt...</div></div><div class="card"><h3>Hamburg</h3><div id="hh">lädt...</div></div><div class="card"><h3>Köln</h3><div id="koeln">lädt...</div></div><div class="card"><h3>München</h3><div id="muc">lädt...</div></div></div><div class="section"><canvas id="chart"></canvas></div><div id="map"></div><div class="section"><h2>Finanzen.net</h2><a target="_blank" href="https://www.finanzen.net/rohstoffe/brent-oel-preis">Brent</a> | <a target="_blank" href="https://www.finanzen.net/rohstoffe/wti-oel-preis">WTI</a> | <a target="_blank" href="https://www.finanzen.net/devisen/eur-usd">EUR/USD</a></div><script>async function load(){try{let b=await fetch('https://americasoilwatch.com/api/v1/brent').then(r=>r.json());document.getElementById('brent').innerText=JSON.stringify(b).substring(0,60);}catch(e){document.getElementById('brent').innerText='API nicht erreichbar';}try{let w=await fetch('https://americasoilwatch.com/api/v1/wti').then(r=>r.json());document.getElementById('wti').innerText=JSON.stringify(w).substring(0,60);}catch(e){document.getElementById('wti').innerText='API nicht erreichbar';}} async function weather(lat,lon,id){try{let d=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m`).then(r=>r.json());document.getElementById(id).innerText=d.current.temperature_2m+' °C';}catch(e){}} weather(53.55,10,'hh');weather(50.94,6.96,'koeln');weather(48.13,11.58,'muc');var map=L.map('map').setView([53.55,9.99],7);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);[['Hamburg Blumensand',53.500562,9.962258],['Hamburg Waltershof',53.53691,9.884002],['Wilhelmshaven HES',53.60826,8.088195],['Brunsbüttel',53.887255,9.171014],['Bremen',53.122074,8.734844]].forEach(x=>L.marker([x[1],x[2]]).addTo(map).bindPopup(x[0]));new Chart(document.getElementById('chart'),{type:'line',data:{labels:['1','2','3','4','5'],datasets:[{label:'Brent Trend',data:[80,82,81,83,84]}]}});load();</script></body></html>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SL Energy Dashboard</title>
+
+<style>
+
+body{
+    background:#0f172a;
+    color:white;
+    font-family:Segoe UI,Arial,sans-serif;
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.login-box{
+    background:#1e293b;
+    width:420px;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 40px rgba(0,0,0,0.4);
+}
+
+.logo{
+    width:260px;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    box-sizing:border-box;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    margin-top:15px;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    margin-top:20px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:10px;
+    padding:12px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+#error{
+    margin-top:15px;
+    color:#ef4444;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+<img src="logo%20SL.png"
+     alt="SL Energy Dashboard"
+     class="logo">
+
+<h2>SL Energy Dashboard</h2>
+
+<p>Bitte Passwort eingeben</p>
+
+<input
+    type="password"
+    id="password"
+    placeholder="Passwort">
+
+<button onclick="login()">
+    Anmelden
+</button>
+
+<div id="error"></div>
+
+</div>
+
+<script>
+
+const PASSWORD = "SL2027";
+
+function login(){
+
+    const entered =
+        document.getElementById('password').value;
+
+    if(entered === PASSWORD){
+
+        window.location.href =
+            "dashboard.html";
+
+    }else{
+
+        document.getElementById('error').innerText =
+            "Falsches Passwort";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
