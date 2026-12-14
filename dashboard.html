@@ -386,40 +386,41 @@ async function loadWeather(){
     `;
 }
 
+const FINNHUB_API_KEY = "dcfuinpr01qi6q9gecfgdcfuinpr01qi6q9gecg0";
+
 async function loadBrent() {
     const target = document.getElementById("brent-price");
     if (!target) return;
 
-    const yahooUrl = "https://query1.finance.yahoo.com/v8/finance/chart/BZ=F?interval=1d&range=1d";
-    const endpoints = [
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(yahooUrl)}`,
-        `https://corsproxy.io/?${encodeURIComponent(yahooUrl)}`
-    ];
+    // Je nach Finnhub-Tarif/Feed z. B. "OANDA:BCO_USD" (Brent CFD/Spot) oder "ICE:BRN"
+    const symbol = "OANDA:BCO_USD";
+    const url = `https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(symbol)}&token=${encodeURIComponent(FINNHUB_API_KEY)}`;
 
-    for (const url of endpoints) {
-        try {
-            const response = await fetch(url, { cache: "no-store" });
-            if (!response.ok) continue;
-
-            const data = await response.json();
-            const price = data?.chart?.result?.[0]?.meta?.regularMarketPrice;
-
-            if (typeof price === "number") {
-                const formattedPrice = price.toLocaleString("de-DE", {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2
-                });
-                target.innerHTML = `${formattedPrice} USD`;
-                return;
-            }
-        } catch (err) {
-            console.warn(`Brent-Abruf fehlgeschlagen (${url}):`, err);
+    try {
+        const response = await fetch(url, { cache: "no-store" });
+        if (!response.ok) {
+            throw new Error(`HTTP-Fehler ${response.status}`);
         }
+
+        const data = await response.json();
+        const price = data?.c; // "c" = aktueller Kurs (Current price)
+
+        if (typeof price !== "number" || price <= 0) {
+            throw new Error("Kein gültiger Kurs im Finnhub-Response");
+        }
+
+        const formattedPrice = price.toLocaleString("de-DE", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+        target.innerHTML = `${formattedPrice} USD`;
+    } catch (error) {
+        console.error("Finnhub Brent Fehler:", error);
+        target.innerHTML = "Kurs nicht verfügbar";
     }
-
-    target.innerHTML = "Kurs nicht verfügbar";
 }
-
+    
 loadBrent();
 loadEURUSD();
 loadWeather();
