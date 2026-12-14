@@ -104,6 +104,26 @@ body{
     margin-top:8px;
 }
 
+.weather-bar{
+
+    margin-top:10px;
+
+    background:var(--card);
+
+    border:1px solid var(--border);
+
+    border-radius:10px;
+
+    padding:10px 15px;
+
+    text-align:center;
+
+    font-size:16px;
+
+    color:#dfe9f7;
+
+}
+
 .links a{
     display:block;
     color:#8fc4ff;
@@ -237,22 +257,20 @@ Rohstoffe
 
 </div>
 
-<div class="weather-grid">
+<div class="weather-bar">
 
-<div class="weather">
-Hamburg
-<div id="hamburg" class="weather-value">--</div>
-</div>
+🌡 Hamburg:
+<span id="hamburg">--</span>
 
-<div class="weather">
-Köln
-<div id="koeln" class="weather-value">--</div>
-</div>
+&nbsp;&nbsp;|&nbsp;&nbsp;
 
-<div class="weather">
-München
-<div id="muenchen" class="weather-value">--</div>
-</div>
+🌡 Köln:
+<span id="koeln">--</span>
+
+&nbsp;&nbsp;|&nbsp;&nbsp;
+
+🌡 München:
+<span id="muenchen">--</span>
 
 </div>
 
