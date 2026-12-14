@@ -392,8 +392,7 @@ async function loadBrent() {
     const target = document.getElementById("brent-price");
     if (!target) return;
 
-    // Je nach Finnhub-Tarif/Feed z. B. "OANDA:BCO_USD" (Brent CFD/Spot) oder "ICE:BRN"
-    const symbol = "OANDA:BCO_USD";
+    const symbol = "BRENT.MI";
     const url = `https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(symbol)}&token=${encodeURIComponent(FINNHUB_API_KEY)}`;
 
     try {
@@ -403,10 +402,10 @@ async function loadBrent() {
         }
 
         const data = await response.json();
-        const price = data?.c; // "c" = aktueller Kurs (Current price)
+        const price = data?.c;
 
         if (typeof price !== "number" || price <= 0) {
-            throw new Error("Kein gültiger Kurs im Finnhub-Response");
+            throw new Error("Kein gültiger Kurs für BRENT.MI");
         }
 
         const formattedPrice = price.toLocaleString("de-DE", {
@@ -414,7 +413,7 @@ async function loadBrent() {
             maximumFractionDigits: 2
         });
 
-        target.innerHTML = `${formattedPrice} USD`;
+        target.innerHTML = `${formattedPrice} EUR`;
     } catch (error) {
         console.error("Finnhub Brent Fehler:", error);
         target.innerHTML = "Kurs nicht verfügbar";
