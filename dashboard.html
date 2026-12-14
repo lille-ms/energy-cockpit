@@ -2,217 +2,391 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SL Energy Dashboard</title>
 
 <style>
 
+:root{
+    --bg:#06162d;
+    --card:#112544;
+    --border:#1f3b61;
+    --green:#17c964;
+    --orange:#f5a524;
+    --blue:#3b82f6;
+}
+
+*{
+    box-sizing:border-box;
+}
+
 body{
     margin:0;
-    font-family:Segoe UI,Arial,sans-serif;
-    background:#081a36;
+    background:var(--bg);
     color:white;
+    font-family:Segoe UI,Arial,sans-serif;
 }
 
-header{
-    padding:20px;
+.header{
+    height:90px;
+    padding:10px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid var(--border);
+}
+
+.logo-area{
     display:flex;
     align-items:center;
-    gap:20px;
-    border-bottom:1px solid #23395d;
-}
-
-.logo{
-    height:90px;
-}
-
-.container{
-    padding:20px;
-}
-
-.grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
     gap:15px;
 }
 
-.card{
-    background:#132544;
-    border-radius:12px;
-    padding:20px;
+.logo{
+    height:70px;
 }
 
-.card h3{
+.title{
+    font-size:28px;
+    font-weight:700;
+}
+
+.sub{
+    color:#aebfd5;
+    font-size:14px;
+}
+
+.status{
+    text-align:right;
+}
+
+.dashboard{
+    padding:12px;
+}
+
+.market-grid{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:10px;
+}
+
+.tile{
+    background:var(--card);
+    border-radius:10px;
+    padding:12px;
+    border:1px solid var(--border);
+}
+
+.tile-title{
+    font-size:13px;
+    color:#c0d0e6;
+}
+
+.tile-value{
+    margin-top:8px;
+    font-weight:bold;
+    font-size:24px;
+}
+
+.green{
+    color:var(--green);
+}
+
+.orange{
+    color:var(--orange);
+}
+
+.main-grid{
+    margin-top:12px;
+    display:grid;
+    grid-template-columns:35% 35% 30%;
+    gap:10px;
+}
+
+.panel{
+    background:var(--card);
+    border-radius:10px;
+    padding:15px;
+    border:1px solid var(--border);
+}
+
+.panel h3{
     margin-top:0;
 }
 
-.temp{
+.small{
+    font-size:14px;
+    line-height:1.6;
+}
+
+.location-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.location-grid div{
+    padding:8px;
+    background:#17335b;
+    border-radius:8px;
+}
+
+.weather-grid{
+    margin-top:12px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+}
+
+.weather{
+    background:var(--card);
+    border-radius:10px;
+    padding:12px;
+}
+
+.weather-value{
     font-size:28px;
     font-weight:bold;
 }
 
-.section-title{
-    margin-top:30px;
+.links a{
+    display:block;
+    color:#8fc4ff;
+    text-decoration:none;
+    margin:5px 0;
 }
 
-a{
-    color:#7db5ff;
-}
-
-.footer{
-    margin-top:40px;
-    padding:20px;
-    text-align:center;
-    color:#8ea4c4;
+.links a:hover{
+    text-decoration:underline;
 }
 
 </style>
 </head>
-
 <body>
 
-<header>
+<div class="header">
+
+<div class="logo-area">
 
 <img src="logo%20SL.png" class="logo">
 
 <div>
 
-<h1>SL Energy Dashboard</h1>
-
-<div>Mineralölhandel Deutschland</div>
-
+<div class="title">
+SL Energy Dashboard
 </div>
 
-</header>
-
-<div class="container">
-
-<h2>Wetter Live</h2>
-
-<div class="grid">
-
-<div class="card">
-<h3>Hamburg</h3>
-<div id="hamburg" class="temp">Lädt...</div>
-</div>
-
-<div class="card">
-<h3>Köln</h3>
-<div id="koeln" class="temp">Lädt...</div>
-</div>
-
-<div class="card">
-<h3>München</h3>
-<div id="muenchen" class="temp">Lädt...</div>
+<div class="sub">
+Mineralölhandel Deutschland
 </div>
 
 </div>
 
-<h2 class="section-title">Sales Commander</h2>
+</div>
 
-<div class="card">
+<div class="status">
 
-<ul>
-<li>Dieselkunden kontaktieren</li>
-<li>Brent Entwicklung prüfen</li>
-<li>Heizöl Geschäft beobachten</li>
-<li>Angebotslaufzeiten prüfen</li>
-</ul>
+<div id="time"></div>
+
+<div class="orange">
+MARKTSTATUS: BEOBACHTEN
+</div>
 
 </div>
 
-<h2 class="section-title">Morning Briefing</h2>
+</div>
 
-<div class="card" id="briefing">
+<div class="dashboard">
 
-Wird geladen...
+<!-- OBERE LIVE KACHELN -->
+
+<div class="market-grid">
+
+<div class="tile">
+<div class="tile-title">BRENT</div>
+<div class="tile-value">LIVE</div>
+</div>
+
+<div class="tile">
+<div class="tile-title">WTI</div>
+<div class="tile-value">LIVE</div>
+</div>
+
+<div class="tile">
+<div class="tile-title">EUR/USD</div>
+<div class="tile-value">LIVE</div>
+</div>
+
+<div class="tile">
+<div class="tile-title">DIESEL</div>
+<div class="tile-value green">↑</div>
+</div>
+
+<div class="tile">
+<div class="tile-title">HEIZÖL</div>
+<div class="tile-value green">↑</div>
+</div>
+
+<div class="tile">
+<div class="tile-title">RISIKO</div>
+<div class="tile-value orange">MITTEL</div>
+</div>
 
 </div>
 
-<h2 class="section-title">Marktzentrum</h2>
+<!-- MITTLERER BEREICH -->
 
-<div class="card">
+<div class="main-grid">
 
-<p>
+<div class="panel">
+
+<h3>Sales Commander</h3>
+
+<div class="small">
+
+✅ Dieselkunden kontaktieren<br>
+
+✅ Heizölgeschäft beobachten<br>
+
+✅ Großabnehmer anrufen<br>
+
+✅ Markt täglich monitoren
+
+</div>
+
+</div>
+
+<div class="panel">
+
+<h3>Morning Briefing</h3>
+
+<div id="briefing" class="small">
+
+Lade Daten...
+
+</div>
+
+</div>
+
+<div class="panel links">
+
+<h3>Marktzentrum</h3>
+
 <a target="_blank"
 href="https://www.finanzen.net/rohstoffe/brent-oel-preis">
 Brent Oil
 </a>
-</p>
 
-<p>
 <a target="_blank"
 href="https://www.finanzen.net/rohstoffe/wti-oel-preis">
 WTI Oil
 </a>
-</p>
 
-<p>
 <a target="_blank"
 href="https://www.finanzen.net/devisen/eur-usd">
 EUR/USD
 </a>
-</p>
 
-<p>
 <a target="_blank"
 href="https://www.finanzen.net/rohstoffe">
-Rohstoffmärkte
+Rohstoffe
 </a>
-</p>
-
-</div>
-
-<h2 class="section-title">Norddeutsche Infrastruktur</h2>
-
-<div class="card">
-
-<ul>
-<li>Hamburg-Blumensand</li>
-<li>Hamburg-Waltershof</li>
-<li>Wilhelmshaven HES</li>
-<li>Brunsbüttel</li>
-<li>Heide Raffinerie</li>
-<li>Bremen Hüttenstraße</li>
-</ul>
 
 </div>
 
 </div>
 
-<div class="footer">
+<!-- INFRASTRUKTUR -->
 
-SL Energy Dashboard
+<div class="panel" style="margin-top:12px;">
+
+<h3>Norddeutsche Infrastruktur</h3>
+
+<div class="location-grid">
+
+<div>Hamburg-Blumensand</div>
+<div>Hamburg-Waltershof</div>
+
+<div>Wilhelmshaven HES</div>
+<div>Brunsbüttel</div>
+
+<div>Heide Raffinerie</div>
+<div>Bremen Hüttenstraße</div>
+
+</div>
+
+</div>
+
+<!-- WETTER GANZ UNTEN -->
+
+<div class="weather-grid">
+
+<div class="weather">
+
+<div>Hamburg</div>
+
+<div id="hamburg"
+class="weather-value">
+--
+</div>
+
+</div>
+
+<div class="weather">
+
+<div>Köln</div>
+
+<div id="koeln"
+class="weather-value">
+--
+</div>
+
+</div>
+
+<div class="weather">
+
+<div>München</div>
+
+<div id="muenchen"
+class="weather-value">
+--
+</div>
+
+</div>
+
+</div>
 
 </div>
 
 <script>
 
-async function weather(lat,lon,target){
+document.getElementById('time')
+.innerHTML =
+new Date().toLocaleString('de-DE');
+
+async function weather(
+lat,
+lon,
+target
+){
 
 try{
 
-const r =
+const response =
 await fetch(
 `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m`
 );
 
-const d =
-await r.json();
+const data =
+await response.json();
 
 document.getElementById(target)
 .innerHTML =
-d.current.temperature_2m + " °C";
+data.current.temperature_2m + " °C";
 
-return d.current.temperature_2m;
+return data.current.temperature_2m;
 
-}
-catch(e){
-
-document.getElementById(target)
-.innerHTML =
-"Fehler";
+}catch{
 
 return 0;
 
@@ -220,12 +394,12 @@ return 0;
 
 }
 
-async function load(){
+async function loadDashboard(){
 
 const hh =
 await weather(
 53.55,
-10.0,
+10,
 'hamburg'
 );
 
@@ -248,20 +422,21 @@ document.getElementById(
 ).innerHTML =
 
 `
-Hamburg: ${hh} °C<br>
-Köln: ${ko} °C<br>
-München: ${mu} °C<br><br>
+Hamburg ${hh} °C<br>
+Köln ${ko} °C<br>
+München ${mu} °C<br><br>
 
-Empfehlung heute:
+Empfehlungen:
 
-• Heizölmarkt beobachten<br>
-• Dieselkunden anrufen<br>
-• Brent und WTI prüfen
+• Heizölmarkt prüfen<br>
+• Brent beobachten<br>
+• EUR/USD beobachten<br>
+• Großkunden anrufen
 `;
 
 }
 
-load();
+loadDashboard();
 
 </script>
 
