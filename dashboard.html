@@ -7,13 +7,11 @@
 <title>SL Energy Dashboard</title>
 
 <style>
-
 :root{
     --bg:#07172f;
     --card:#122542;
     --border:#284566;
     --green:#00c853;
-    --red:#ff5252;
     --orange:#ffb300;
 }
 
@@ -30,11 +28,11 @@ body{
 
 .header{
     height:90px;
-    border-bottom:1px solid var(--border);
     display:flex;
     justify-content:space-between;
     align-items:center;
     padding:10px 20px;
+    border-bottom:1px solid var(--border);
 }
 
 .logo-area{
@@ -70,27 +68,14 @@ body{
 }
 
 .card-title{
-    color:#b9cae1;
     font-size:13px;
+    color:#c0d0e6;
 }
 
 .value{
-    font-size:28px;
+    font-size:30px;
     font-weight:bold;
     margin-top:8px;
-}
-
-.change{
-    margin-top:5px;
-    font-size:14px;
-}
-
-.green{
-    color:var(--green);
-}
-
-.red{
-    color:var(--red);
 }
 
 .main{
@@ -98,21 +83,6 @@ body{
     display:grid;
     grid-template-columns:35% 35% 30%;
     gap:10px;
-}
-
-h3{
-    margin-top:0;
-}
-
-.small{
-    font-size:14px;
-    line-height:1.6;
-}
-
-.links a{
-    color:#8abfff;
-    display:block;
-    margin:6px 0;
 }
 
 .weather-grid{
@@ -130,16 +100,21 @@ h3{
 }
 
 .weather-value{
-    font-size:22px;
-    margin-top:6px;
+    font-size:24px;
+    margin-top:8px;
+}
+
+.links a{
+    display:block;
+    color:#8fc4ff;
+    margin:6px 0;
 }
 
 .footer{
     text-align:center;
-    padding:10px;
+    padding:15px;
     color:#90a8c6;
 }
-
 </style>
 </head>
 
@@ -175,95 +150,36 @@ Marktstatus: Beobachten
 <div class="market-grid">
 
 <div class="card">
-
-<div class="card-title">
-BRENT
-</div>
-
-<div id="brent-price"
-class="value">
---
-</div>
-
-<div id="brent-change"
-class="change">
-Quelle vorbereiten
-</div>
-
+<div class="card-title">BRENT</div>
+<div id="brent-price" class="value">--</div>
+<div>Quelle wird ergänzt</div>
 </div>
 
 <div class="card">
-
-<div class="card-title">
-WTI
-</div>
-
-<div id="wti-price"
-class="value">
---
-</div>
-
-<div id="wti-change"
-class="change">
-Quelle vorbereiten
-</div>
-
+<div class="card-title">WTI</div>
+<div id="wti-price" class="value">--</div>
+<div>Quelle wird ergänzt</div>
 </div>
 
 <div class="card">
-
-<div class="card-title">
-EUR/USD
-</div>
-
-<div id="eurusd-price"
-class="value">
---
-</div>
-
-<div id="eurusd-change"
-class="change">
---
-</div>
-
+<div class="card-title">EUR/USD</div>
+<div id="eurusd-price" class="value">--</div>
+<div id="eurusd-change">Live</div>
 </div>
 
 <div class="card">
-
-<div class="card-title">
-Risiko
-</div>
-
-<div class="value">
-Mittel
-</div>
-
+<div class="card-title">Risiko</div>
+<div class="value">Mittel</div>
 </div>
 
 <div class="card">
-
-<div class="card-title">
-Heizölindex
-</div>
-
-<div id="heizoel"
-class="value">
-Normal
-</div>
-
+<div class="card-title">Heizölindex</div>
+<div class="value">Normal</div>
 </div>
 
 <div class="card">
-
-<div class="card-title">
-Update
-</div>
-
-<div id="update"
-class="value">
---
-</div>
-
+<div class="card-title">Update</div>
+<div id="update" class="value">--</div>
 </div>
 
 </div>
@@ -274,14 +190,10 @@ class="value">
 
 <h3>Sales Commander</h3>
 
-<div class="small">
-
 ✅ Großkunden anrufen<br>
 ✅ Dieselmarkt beobachten<br>
 ✅ Heizölgeschäft prüfen<br>
-✅ Angebotsfristen kontrollieren
-
-</div>
+✅ Angebotslaufzeiten prüfen
 
 </div>
 
@@ -329,20 +241,17 @@ Rohstoffe
 
 <div class="weather">
 Hamburg
-<div id="hamburg"
-class="weather-value">--</div>
+<div id="hamburg" class="weather-value">--</div>
 </div>
 
 <div class="weather">
 Köln
-<div id="koeln"
-class="weather-value">--</div>
+<div id="koeln" class="weather-value">--</div>
 </div>
 
 <div class="weather">
 München
-<div id="muenchen"
-class="weather-value">--</div>
+<div id="muenchen" class="weather-value">--</div>
 </div>
 
 </div>
@@ -356,142 +265,78 @@ SL Energy Dashboard
 <script>
 
 const CONFIG = {
-
-    FINNHUB_KEY : "dcfuinpr01qi6q9gecfgdcfuinpr01qi6q9gecg0"
-
-
+    FINNHUB_KEY: "dcfuinpr01qi6q9gecfgdcfuinpr01qi6q9gecg0
+"
 };
 
-document.getElementById(
-'clock'
-).innerHTML =
-new Date().toLocaleString('de-DE');
+document.getElementById("clock").innerHTML =
+new Date().toLocaleString("de-DE");
 
-document.getElementById(
-'update'
-).innerHTML =
-new Date().toLocaleTimeString('de-DE');
+document.getElementById("update").innerHTML =
+new Date().toLocaleTimeString("de-DE");
 
-async function weather(
-lat,
-lon,
-target
-){
-
-const r =
-await fetch(
-`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m`
-);
-
-const d =
-await r.json();
-
-document.getElementById(target)
-.innerHTML =
-d.current.temperature_2m + " °C";
-
-return d.current.temperature_2m;
-
-}
-
-async function loadEURUSD(){
+async function weather(lat,lon,target){
 
     try{
 
         const response =
         await fetch(
-            'https://open.er-api.com/v6/latest/EUR'
+            `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m`
         );
 
-        const data =
-        await response.json();
+        const data = await response.json();
 
-        document.getElementById(
-            'eurusd-price'
-        ).innerHTML =
-            data.rates.USD.toFixed(4);
+        document.getElementById(target)
+        .innerHTML =
+        data.current.temperature_2m + " °C";
 
-        document.getElementById(
-            'eurusd-change'
-        ).innerHTML =
-            'Live';
+        return data.current.temperature_2m;
 
+    }catch(error){
+
+        document.getElementById(target)
+        .innerHTML =
+        "--";
+
+        return "--";
     }
-    catch(error){
-
-        document.getElementById(
-            'eurusd-price'
-        ).innerHTML =
-            'Fehler';
-
-    }
-
 }
 
-const data =
-await r.json();
+async function loadEURUSD(){
 
-document.getElementById(
-'eurusd-price'
-).innerHTML =
-data.rates.USD.toFixed(4);
-
-document.getElementById(
-'eurusd-change'
-).innerHTML =
-'Aktuell';
-
-}
-catch(e){
-
-document.getElementById(
-'eurusd-price'
-).innerHTML =
-'Fehler';
-
-}
+    document.getElementById(
+        "eurusd-price"
+    ).innerHTML =
+    "Live-Link";
 
 }
 
 async function loadWeather(){
 
-const hh =
-await weather(
-53.55,
-10.0,
-'hamburg'
-);
+    const hh =
+    await weather(53.55,10.0,"hamburg");
 
-const ko =
-await weather(
-50.94,
-6.96,
-'koeln'
-);
+    const ko =
+    await weather(50.94,6.96,"koeln");
 
-const mu =
-await weather(
-48.13,
-11.58,
-'muenchen'
-);
+    const mu =
+    await weather(48.13,11.58,"muenchen");
 
-document.getElementById(
-'briefing'
-).innerHTML =
+    document.getElementById(
+        "briefing"
+    ).innerHTML =
 
-`
-Hamburg: ${hh} °C<br>
-Köln: ${ko} °C<br>
-München: ${mu} °C<br><br>
+    `
+    Hamburg: ${hh} °C<br>
+    Köln: ${ko} °C<br>
+    München: ${mu} °C<br><br>
 
-Empfehlungen:
+    Empfehlungen:<br>
 
-• Brent beobachten<br>
-• EUR/USD beobachten<br>
-• Großkunden anrufen
-`;
-
+    • Brent beobachten<br>
+    • EUR/USD beobachten<br>
+    • Großkunden anrufen
+    `;
 }
 
 loadEURUSD();
