@@ -386,38 +386,38 @@ async function loadWeather(){
     `;
 }
 
-const FINNHUB_API_KEY = "dcfuinpr01qi6q9gecfgdcfuinpr01qi6q9gecg0";
+const TWELVEDATA_API_KEY = "123f829d04af4f17bba60332491e1a78";
 
 async function loadBrent() {
     const target = document.getElementById("brent-price");
     if (!target) return;
 
-    const symbol = "BRENT.MI";
-    const url = `https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(symbol)}&token=${encodeURIComponent(FINNHUB_API_KEY)}`;
+    // Symbol für Brent Crude Oil bei Twelve Data (z. B. "BRENT" oder "BZ")
+    const symbols = ["BRENT", "BZ"];
 
-    try {
-        const response = await fetch(url, { cache: "no-store" });
-        if (!response.ok) {
-            throw new Error(`HTTP-Fehler ${response.status}`);
+    for (const symbol of symbols) {
+        try {
+            const url = `https://api.twelvedata.com/price?symbol=${encodeURIComponent(symbol)}&apikey=${encodeURIComponent(TWELVEDATA_API_KEY)}`;
+            const response = await fetch(url, { cache: "no-store" });
+            if (!response.ok) continue;
+
+            const data = await response.json();
+            const price = parseFloat(data?.price);
+
+            if (!isNaN(price) && price > 0) {
+                const formattedPrice = price.toLocaleString("de-DE", {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+                target.innerHTML = `${formattedPrice} USD`;
+                return;
+            }
+        } catch (err) {
+            console.warn(`TwelveData Fehler bei ${symbol}:`, err);
         }
-
-        const data = await response.json();
-        const price = data?.c;
-
-        if (typeof price !== "number" || price <= 0) {
-            throw new Error("Kein gültiger Kurs für BRENT.MI");
-        }
-
-        const formattedPrice = price.toLocaleString("de-DE", {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        });
-
-        target.innerHTML = `${formattedPrice} EUR`;
-    } catch (error) {
-        console.error("Finnhub Brent Fehler:", error);
-        target.innerHTML = "Kurs nicht verfügbar";
     }
+
+    target.innerHTML = "Kurs nicht verfügbar";
 }
     
 loadBrent();
