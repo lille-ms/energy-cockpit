@@ -386,6 +386,41 @@ async function loadWeather(){
     `;
 }
 
+async function loadBrent() {
+    const target = document.getElementById("brent-price");
+    if (!target) return;
+
+    const yahooUrl = "https://query1.finance.yahoo.com/v8/finance/chart/BZ=F?interval=1d&range=1d";
+    const endpoints = [
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(yahooUrl)}`,
+        `https://corsproxy.io/?${encodeURIComponent(yahooUrl)}`
+    ];
+
+    for (const url of endpoints) {
+        try {
+            const response = await fetch(url, { cache: "no-store" });
+            if (!response.ok) continue;
+
+            const data = await response.json();
+            const price = data?.chart?.result?.[0]?.meta?.regularMarketPrice;
+
+            if (typeof price === "number") {
+                const formattedPrice = price.toLocaleString("de-DE", {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+                target.innerHTML = `${formattedPrice} USD`;
+                return;
+            }
+        } catch (err) {
+            console.warn(`Brent-Abruf fehlgeschlagen (${url}):`, err);
+        }
+    }
+
+    target.innerHTML = "Kurs nicht verfügbar";
+}
+
+loadBrent();
 loadEURUSD();
 loadWeather();
 
