@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>SL Energy Dashboard</title>
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+
+<style>
+
+body{
+    background:#0f172a;
+    color:white;
+}
+
+header{
+    text-align:center;
+    padding:25px;
+}
+
+.logo{
+    width:180px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+
+.card{
+    background:#1e293b;
+    padding:15px;
+    border-radius:10px;
+}
+
+iframe{
+    width:100%;
+    border:none;
+    background:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<main class="container-fluid">
+
+<header>
+
+<img src="logo%20SL.png"
+class="logo">
+
+<h1>SL Energy Dashboard</h1>
+
+<p>
+Mineralölhandel Deutschland
+</p>
+
+</header>
+
+<section>
+
+<h2>Sales Commander</h2>
+
+<article>
+
+Heute prüfen:
+
+<ul>
+<li>Dieselkunden anrufen</li>
+<li>Heizölaktionen planen</li>
+<li>ARA Entwicklung beobachten</li>
+</ul>
+
+</article>
+
+</section>
+
+<section>
+
+<h2>Wetter Live</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Hamburg</h3>
+<div id="hamburg">Lade Daten...</div>
+</div>
+
+<div class="card">
+<h3>Köln</h3>
+<div id="koeln">Lade Daten...</div>
+</div>
+
+<div class="card">
+<h3>München</h3>
+<div id="muenchen">Lade Daten...</div>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Marktlinks</h2>
+
+<ul>
+
+<li>
+<a target="_blank"
+href="https://www.finanzen.net/rohstoffe/brent-oel-preis">
+Brent Oil
+</a>
+</li>
+
+<li>
+<a target="_blank"
+href="https://www.finanzen.net/rohstoffe/wti-oel-preis">
+WTI Oil
+</a>
+</li>
+
+<li>
+<a target="_blank"
+href="https://www.finanzen.net/devisen/eur-usd">
+EUR/USD
+</a>
+</li>
+
+<li>
+<a target="_blank"
+href="https://www.finanzen.net/rohstoffe">
+Rohstoffübersicht
+</a>
+</li>
+
+</ul>
+
+</section>
+
+<section>
+
+<h2>Norddeutsche Infrastruktur</h2>
+
+<ul>
+
+<li>Hamburg-Blumensand</li>
+<li>Hamburg-Waltershof</li>
+<li>Wilhelmshaven HES</li>
+<li>Brunsbüttel</li>
+<li>Heide Raffinerie</li>
+<li>Bremen Hüttenstraße</li>
+
+</ul>
+
+</section>
+
+<section>
+
+<h2>Morning Briefing</h2>
+
+<article>
+
+Markt beobachten.
+
+Wetterentwicklung täglich prüfen.
+
+Preisänderungen bei Diesel
+und Heizöl zeitnah verfolgen.
+
+</article>
+
+</section>
+
+</main>
+
+<script>
+
+async function getWeather(
+    lat,
+    lon,
+    target
+){
+
+try{
+
+const response =
+await fetch(
+
+`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m`
+
+);
+
+const data =
+await response.json();
+
+document.getElementById(target)
+.innerHTML =
+
+data.current.temperature_2m
++
+' °C';
+
+}catch{
+
+document.getElementById(target)
+.innerHTML =
+'Daten nicht verfügbar';
+
+}
+
+}
+
+getWeather(53.55,10.00,'hamburg');
+getWeather(50.94,6.96,'koeln');
+getWeather(48.13,11.58,'muenchen');
+
+</script>
+
+</body>
+</html>
