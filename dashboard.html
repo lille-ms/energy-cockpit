@@ -396,6 +396,38 @@ return d.current.temperature_2m;
 
 async function loadEURUSD(){
 
+    try{
+
+        const response =
+        await fetch(
+        'https://open.er-api.com/v6/latest/EUR'
+        );
+
+        const data =
+        await response.json();
+
+        document.getElementById(
+        'eurusd-price'
+        ).innerHTML =
+        data.rates.USD.toFixed(4);
+
+        document.getElementById(
+        'eurusd-change'
+        ).innerHTML =
+        'Live';
+
+    }
+    catch(error){
+
+        document.getElementById(
+        'eurusd-price'
+        ).innerHTML =
+        '--';
+
+    }
+
+}
+
 try{
 
 const r =
