@@ -400,40 +400,33 @@ async function loadEURUSD(){
 
         const response =
         await fetch(
-        'https://open.er-api.com/v6/latest/EUR'
+            'https://open.er-api.com/v6/latest/EUR'
         );
 
         const data =
         await response.json();
 
         document.getElementById(
-        'eurusd-price'
+            'eurusd-price'
         ).innerHTML =
-        data.rates.USD.toFixed(4);
+            data.rates.USD.toFixed(4);
 
         document.getElementById(
-        'eurusd-change'
+            'eurusd-change'
         ).innerHTML =
-        'Live';
+            'Live';
 
     }
     catch(error){
 
         document.getElementById(
-        'eurusd-price'
+            'eurusd-price'
         ).innerHTML =
-        '--';
+            'Fehler';
 
     }
 
 }
-
-try{
-
-const r =
-await fetch(
-'https://api.frankfurter.app/latest?from=EUR&to=USD'
-);
 
 const data =
 await r.json();
