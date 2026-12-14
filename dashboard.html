@@ -2,53 +2,29 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>SL Energy Dashboard</title>
 
 <style>
 
-:root{
-    --bg:#07152f;
-    --card:#132544;
-    --line:#23406b;
-    --blue:#3b82f6;
-    --green:#16a34a;
-    --orange:#f59e0b;
-}
-
 body{
     margin:0;
-    background:var(--bg);
-    color:white;
     font-family:Segoe UI,Arial,sans-serif;
+    background:#081a36;
+    color:white;
 }
 
-.header{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:20px 40px;
-    border-bottom:1px solid var(--line);
-}
-
-.logo-area{
+header{
+    padding:20px;
     display:flex;
     align-items:center;
     gap:20px;
+    border-bottom:1px solid #23395d;
 }
 
 .logo{
     height:90px;
-}
-
-.title{
-    font-size:30px;
-    font-weight:bold;
-}
-
-.status{
-    text-align:right;
 }
 
 .container{
@@ -62,36 +38,232 @@ body{
 }
 
 .card{
-    background:var(--card);
-    border-radius:14px;
+    background:#132544;
+    border-radius:12px;
     padding:20px;
-    box-shadow:0 2px 8px rgba(0,0,0,.25);
 }
 
 .card h3{
     margin-top:0;
 }
 
-.big-number{
-    font-size:30px;
+.temp{
+    font-size:28px;
     font-weight:bold;
-    margin-top:10px;
 }
 
 .section-title{
-    margin-top:35px;
-    margin-bottom:15px;
-    font-size:26px;
+    margin-top:30px;
 }
 
-.green{
-    color:var(--green);
+a{
+    color:#7db5ff;
 }
 
-.orange{
-    color:var(--orange);
+.footer{
+    margin-top:40px;
+    padding:20px;
+    text-align:center;
+    color:#8ea4c4;
 }
 
-.links a{
-    display:block;
-   
+</style>
+</head>
+
+<body>
+
+<header>
+
+<img src="logo%20SL.png" class="logo">
+
+<div>
+
+<h1>SL Energy Dashboard</h1>
+
+<div>Mineralölhandel Deutschland</div>
+
+</div>
+
+</header>
+
+<div class="container">
+
+<h2>Wetter Live</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Hamburg</h3>
+<div id="hamburg" class="temp">Lädt...</div>
+</div>
+
+<div class="card">
+<h3>Köln</h3>
+<div id="koeln" class="temp">Lädt...</div>
+</div>
+
+<div class="card">
+<h3>München</h3>
+<div id="muenchen" class="temp">Lädt...</div>
+</div>
+
+</div>
+
+<h2 class="section-title">Sales Commander</h2>
+
+<div class="card">
+
+<ul>
+<li>Dieselkunden kontaktieren</li>
+<li>Brent Entwicklung prüfen</li>
+<li>Heizöl Geschäft beobachten</li>
+<li>Angebotslaufzeiten prüfen</li>
+</ul>
+
+</div>
+
+<h2 class="section-title">Morning Briefing</h2>
+
+<div class="card" id="briefing">
+
+Wird geladen...
+
+</div>
+
+<h2 class="section-title">Marktzentrum</h2>
+
+<div class="card">
+
+<p>
+<a target="_blank"
+href="https://www.finanzen.net/rohstoffe/brent-oel-preis">
+Brent Oil
+</a>
+</p>
+
+<p>
+<a target="_blank"
+href="https://www.finanzen.net/rohstoffe/wti-oel-preis">
+WTI Oil
+</a>
+</p>
+
+<p>
+<a target="_blank"
+href="https://www.finanzen.net/devisen/eur-usd">
+EUR/USD
+</a>
+</p>
+
+<p>
+<a target="_blank"
+href="https://www.finanzen.net/rohstoffe">
+Rohstoffmärkte
+</a>
+</p>
+
+</div>
+
+<h2 class="section-title">Norddeutsche Infrastruktur</h2>
+
+<div class="card">
+
+<ul>
+<li>Hamburg-Blumensand</li>
+<li>Hamburg-Waltershof</li>
+<li>Wilhelmshaven HES</li>
+<li>Brunsbüttel</li>
+<li>Heide Raffinerie</li>
+<li>Bremen Hüttenstraße</li>
+</ul>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+SL Energy Dashboard
+
+</div>
+
+<script>
+
+async function weather(lat,lon,target){
+
+try{
+
+const r =
+await fetch(
+`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m`
+);
+
+const d =
+await r.json();
+
+document.getElementById(target)
+.innerHTML =
+d.current.temperature_2m + " °C";
+
+return d.current.temperature_2m;
+
+}
+catch(e){
+
+document.getElementById(target)
+.innerHTML =
+"Fehler";
+
+return 0;
+
+}
+
+}
+
+async function load(){
+
+const hh =
+await weather(
+53.55,
+10.0,
+'hamburg'
+);
+
+const ko =
+await weather(
+50.94,
+6.96,
+'koeln'
+);
+
+const mu =
+await weather(
+48.13,
+11.58,
+'muenchen'
+);
+
+document.getElementById(
+'briefing'
+).innerHTML =
+
+`
+Hamburg: ${hh} °C<br>
+Köln: ${ko} °C<br>
+München: ${mu} °C<br><br>
+
+Empfehlung heute:
+
+• Heizölmarkt beobachten<br>
+• Dieselkunden anrufen<br>
+• Brent und WTI prüfen
+`;
+
+}
+
+load();
+
+</script>
+
+</body>
+</html>
