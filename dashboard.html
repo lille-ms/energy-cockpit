@@ -323,36 +323,40 @@ async function loadEURUSD() {
     const target = document.getElementById("eurusd-price");
     if (!target) return;
 
-    try {
-        const response = await fetch("https://api.frankfurter.app/latest?from=EUR&to=USD");
-        if (!response.ok) {
-            throw new Error("Netzwerkfehler beim Abrufen des Kurses");
+    const endpoints = [
+        {
+            url: "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD",
+            extract: (data) => data?.rates?.USD
+        },
+        {
+            url: "https://open.er-api.com/v6/latest/EUR",
+            extract: (data) => data?.rates?.USD
         }
+    ];
 
-        const data = await response.json();
-        const rate = data.rates?.USD;
+    for (const source of endpoints) {
+        try {
+            const response = await fetch(source.url, { cache: "no-store" });
+            if (!response.ok) continue;
 
-        if (typeof rate !== "number") {
-            throw new Error("Ungültiges Kursformat");
+            const data = await response.json();
+            const rate = source.extract(data);
+
+            if (typeof rate === "number") {
+                const formattedRate = rate.toLocaleString("de-DE", {
+                    minimumFractionDigits: 4,
+                    maximumFractionDigits: 4
+                });
+                target.innerHTML = `${formattedRate} USD`;
+                return;
+            }
+        } catch (err) {
+            console.warn(`Fehler bei ${source.url}:`, err);
         }
-
-        const formattedRate = rate.toLocaleString("de-DE", {
-            minimumFractionDigits: 4,
-            maximumFractionDigits: 4
-        });
-
-        target.innerHTML = `${formattedRate} USD`;
-    } catch (error) {
-        console.error("EUR/USD Fehler:", error);
-        target.innerHTML = "Kurs nicht verfügbar";
     }
-}
 
-document.addEventListener("DOMContentLoaded", () => {
-    loadEURUSD();
-    // Optional: alle 15 Minuten aktualisieren
-    setInterval(loadEURUSD, 15 * 60 * 1000);
-});
+    target.innerHTML = "Kurs nicht verfügbar";
+}
 
 async function loadWeather(){
 
